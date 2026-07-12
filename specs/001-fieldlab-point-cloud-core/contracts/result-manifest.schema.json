@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fieldlab:schema:result-manifest:1.0",
+  "title": "FieldLab—SimScope 点云分析结果清单",
+  "description": "描述一个完整成功的 FieldLab 点云分析结果包。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["contract", "producer", "coordinate_convention", "geometries", "processing", "measured_to_reference", "alignment", "deviation", "timings_ms"],
+  "properties": {
+    "contract": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "fieldlab.point-cloud-analysis-result" },
+        "version": { "type": "string", "pattern": "^1\\.[0-9]+$" }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name", "version", "generated_at"],
+      "properties": {
+        "name": { "const": "fieldlab" },
+        "version": { "type": "string", "minLength": 1 },
+        "git_revision": { "type": "string" },
+        "generated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "coordinate_convention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handedness", "vector_convention", "matrix_storage", "transform_equation"],
+      "properties": {
+        "handedness": { "const": "right" },
+        "vector_convention": { "const": "column" },
+        "matrix_storage": { "const": "row_arrays" },
+        "transform_equation": { "const": "p_reference = T_measured_to_reference * p_measured" }
+      }
+    },
+    "geometries": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["geometry_id", "role", "path", "media_type", "point_count", "length_unit", "frame_id", "size_bytes"],
+        "properties": {
+          "geometry_id": { "type": "string", "minLength": 1 },
+          "role": { "enum": ["measured", "reference"] },
+          "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" },
+          "media_type": { "const": "application/vnd.ply" },
+          "point_count": { "type": "integer", "minimum": 1 },
+          "length_unit": { "enum": ["millimeter", "meter", "unitless"] },
+          "frame_id": { "type": "string", "minLength": 1 },
+          "size_bytes": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "processing": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["preprocessing", "registration", "deviation"],
+      "properties": {
+        "preprocessing": { "type": "object" },
+        "registration": { "type": "object" },
+        "deviation": { "type": "object" }
+      }
+    },
+    "measured_to_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from_frame", "to_frame", "matrix4x4"],
+      "properties": {
+        "from_frame": { "type": "string", "minLength": 1 },
+        "to_frame": { "type": "string", "minLength": 1 },
+        "matrix4x4": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "number" }
+          }
+        }
+      }
+    },
+    "alignment": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["method", "successful", "termination_reason"],
+      "properties": {
+        "method": { "enum": ["known_transform", "point_to_point_icp"] },
+        "successful": { "const": true },
+        "termination_reason": { "enum": ["not_applicable", "converged"] },
+        "iterations": { "type": "integer", "minimum": 0 },
+        "correspondence_count": { "type": "integer", "minimum": 0 },
+        "rmse_before": { "type": "number", "minimum": 0 },
+        "rmse_after": { "type": "number", "minimum": 0 }
+      }
+    },
+    "deviation": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["path", "media_type", "associated_geometry_id", "evaluation_frame", "method", "length_unit", "point_count", "valid_count", "size_bytes", "statistics"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" },
+        "media_type": { "const": "text/csv" },
+        "associated_geometry_id": { "type": "string", "minLength": 1 },
+        "evaluation_frame": { "type": "string", "minLength": 1 },
+        "method": { "const": "nearest_point_unsigned_euclidean" },
+        "length_unit": { "enum": ["millimeter", "meter", "unitless"] },
+        "point_count": { "type": "integer", "minimum": 1 },
+        "valid_count": { "type": "integer", "minimum": 1 },
+        "size_bytes": { "type": "integer", "minimum": 1 },
+        "statistics": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["min", "max", "mean", "standard_deviation", "rmse"],
+          "properties": {
+            "min": { "type": "number", "minimum": 0 },
+            "max": { "type": "number", "minimum": 0 },
+            "mean": { "type": "number", "minimum": 0 },
+            "standard_deviation": { "type": "number", "minimum": 0 },
+            "rmse": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "timings_ms": {
+      "type": "object",
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    }
+  }
+}

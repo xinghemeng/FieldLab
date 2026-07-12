@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fieldlab:schema:analysis-config:1.0",
+  "title": "FieldLab 固定点云分析配置",
+  "description": "只描述预处理、点到点配准和最近邻偏差的类型明确参数，不支持任意步骤图。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "preprocessing", "registration", "deviation"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "preprocessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["voxel_grid", "radius_outlier"],
+      "properties": {
+        "voxel_grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "voxel_size"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "voxel_size": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "radius_outlier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "radius", "min_neighbors"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "radius": { "type": "number", "exclusiveMinimum": 0 },
+            "min_neighbors": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "method", "max_iterations", "max_correspondence_distance", "transform_epsilon", "rmse_epsilon", "min_correspondences"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "method": { "const": "point_to_point_icp" },
+        "max_iterations": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "max_correspondence_distance": { "type": "number", "exclusiveMinimum": 0 },
+        "transform_epsilon": { "type": "number", "exclusiveMinimum": 0 },
+        "rmse_epsilon": { "type": "number", "minimum": 0 },
+        "min_correspondences": { "type": "integer", "minimum": 3 }
+      }
+    },
+    "deviation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "min_valid_ratio"],
+      "properties": {
+        "method": { "const": "nearest_point" },
+        "max_search_distance": { "type": "number", "exclusiveMinimum": 0 },
+        "min_valid_ratio": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}
