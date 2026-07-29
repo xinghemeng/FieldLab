@@ -1,0 +1,27 @@
+{
+  "name": "fieldlab",
+  "version-string": "0.1.0",
+  "builtin-baseline": "4e82e29f14eac2b3422f18f72c7524d04f19924e",
+  "dependencies": [
+    {
+      "name": "eigen3",
+      "version>=": "3.4.0"
+    },
+    {
+      "name": "cli11",
+      "version>=": "2.4.2"
+    },
+    {
+      "name": "nlohmann-json",
+      "version>=": "3.11.3"
+    },
+    {
+      "name": "gtest",
+      "version>=": "1.14.0"
+    },
+    {
+      "name": "benchmark",
+      "version>=": "1.8.0"
+    }
+  ]
+}

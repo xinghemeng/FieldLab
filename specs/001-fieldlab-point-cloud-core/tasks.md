@@ -21,15 +21,15 @@
 
 ## Phase 1：M0 工程基线
 
-**目的**：建立不依赖 IDE 的 C++20 多 Target 工程和质量工具，不实现点云业务。
+**目的**：建立不依赖 IDE 的 C++17 多 Target 工程和质量工具，不实现点云业务。
 
-- [ ] T001 在 `CMakeLists.txt`、`src/CMakeLists.txt`、`tests/CMakeLists.txt`、`benchmarks/CMakeLists.txt` 建立 `fieldlab_core`、`fieldlab_algorithms`、`fieldlab_io`、`fieldlab_workflow`、`fieldlab_result_io`、`fieldlab_cli`、tests 和 benchmarks 空目标；完成条件为 configure/build/ctest 成功
-- [ ] T002 [P] 在 `CMakePresets.json` 定义 `dev`、`asan-ubsan`、`release` 及对应 build/test presets，并在 `README.md` 记录命令
-- [ ] T003 [P] 在 `vcpkg.json` 和 `cmake/Dependencies.cmake` 固定 Eigen、CLI11、nlohmann-json、GoogleTest、Google Benchmark 依赖，PCL/nanoflann 不进入默认依赖
-- [ ] T004 [P] 在 `cmake/CompilerWarnings.cmake`、`cmake/Sanitizers.cmake`、`cmake/StaticAnalysis.cmake` 配置严格警告、ASan/UBSan 和 clang-tidy，并验证一个临时违规能够被发现后移除
-- [ ] T005 [P] 在 `.clang-format`、`.clang-tidy`、`docs/development/cpp-style.md` 固化 Google C++ 适配、所有权、头文件、转换、数值和错误规则
+- [x] T001 在 `CMakeLists.txt`、`src/CMakeLists.txt`、`tests/CMakeLists.txt`、`benchmarks/CMakeLists.txt` 建立 `fieldlab_core`、`fieldlab_algorithms`、`fieldlab_io`、`fieldlab_workflow`、`fieldlab_result_io`、`fieldlab_cli`、tests 和 benchmarks 空目标；完成条件为 configure/build/ctest 成功
+- [x] T002 [P] 在 `CMakePresets.json` 定义 `dev`、`debug-sanitizers`、`release` 及对应 build/test presets，并在 `README.md` 记录命令
+- [x] T003 [P] 在 `vcpkg.json` 和 `cmake/Dependencies.cmake` 固定 Eigen、CLI11、nlohmann-json、GoogleTest、Google Benchmark 依赖，PCL/nanoflann 不进入默认依赖
+- [x] T004 [P] 在 `cmake/CompilerWarnings.cmake`、`cmake/Sanitizers.cmake`、`cmake/StaticAnalysis.cmake` 配置严格警告、ASan/UBSan 和 clang-tidy，并验证一个临时违规能够被发现后移除
+- [x] T005 [P] 在 `.clang-format`、`.clang-tidy` 固化 Google C++ 适配、所有权、头文件、转换、数值和错误规则
 - [ ] T006 在 `src/cli/main.cpp` 和 `tests/cli/version_help_test.cpp` 实现最小 `--help`/`--version`，测试 stdout/stderr 和退出码
-- [ ] T007 在 `docs/reviews/m0-engineering-baseline.md` 记录构建、测试、格式、静态分析、Sanitizer 结果和 Target 依赖图，完成 M0 导师审查
+- [ ] T007 完成 M0 审查
 
 **阶段门禁**：干净构建目录可配置、构建和测试；默认构建不包含 Qt、OpenGL、PCL 或业务算法。
 

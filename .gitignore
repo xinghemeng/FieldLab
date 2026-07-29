@@ -70,4 +70,4 @@ Testing/
 
 .agents/
 docs/
-
+.clangd

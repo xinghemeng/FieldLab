@@ -1,0 +1,97 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "field_lab",
+            "displayName": "field_lab base configure preset",
+            "description": "field_lab base configure preset for Clang Debug build",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/out/build/fieldlab-${presetName}",
+            "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "/usr/bin/clang",
+                "CMAKE_CXX_COMPILER": "/usr/bin/clang++",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}"
+            }
+        },
+        {
+            "name": "dev",
+            "displayName": "dev",
+            "inherits": "field_lab",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE":"Debug",
+                "FIELDLAB_ENABLE_CLANG_TIDY": "ON",
+                "FIELDLAB_ENABLE_SANITIZERS": "OFF",
+                "FIELDLAB_WARNINGS_AS_ERRORS": "OFF",
+                "FIELDLAB_CLANG_TIDY_WARNINGS_AS_ERRORS": "OFF"
+            }
+        },
+        {
+            "name": "debug-sanitizers",
+            "displayName": "AddressSanitizer | UndefinedBehaviorSanitizer",
+            "inherits": "field_lab",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE":"Debug",
+                "FIELDLAB_ENABLE_CLANG_TIDY": "ON",
+                "FIELDLAB_ENABLE_SANITIZERS": "ON",
+                "FIELDLAB_WARNINGS_AS_ERRORS": "OFF",
+                "FIELDLAB_CLANG_TIDY_WARNINGS_AS_ERRORS": "OFF"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "release",
+            "inherits": "field_lab",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE":"Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "dev",
+            "displayName": "fieldlab_dev",
+            "configurePreset": "dev"
+        },
+        {
+            "name": "debug-sanitizers",
+            "displayName": "fieldlab_debug_sanitizers",
+            "configurePreset": "debug-sanitizers"
+        },
+        {
+            "name": "release",
+            "displayName": "fieldlab_release",
+            "configurePreset": "release"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "dev",
+            "displayName": "fieldlab_dev_test",
+            "configurePreset": "dev",
+            "output": {
+                "outputOnFailure": true 
+            }
+        },
+        {
+            "name": "debug-sanitizers",
+            "displayName": "fieldlab_debug_sanitizers_test",
+            "configurePreset": "debug-sanitizers",
+            "environment": {
+                "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+                "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+            },
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "fieldlab_release_test",
+            "configurePreset": "release",
+            "output": {
+                "outputOnFailure": true
+            }
+        }
+    ]
+}

@@ -46,7 +46,7 @@ FieldLab 专注于算法和数据处理，不负责三维交互界面。
 
 ## 技术方向
 
-- C++20
+- C++17
 - CMake
 - 自动化测试
 - Eigen：向量、矩阵和刚体变换
@@ -67,6 +67,52 @@ FieldLab/
 ├─ benchmarks/
 ├─ examples/
 └─ docs/
+```
+
+## 构建和测试
+```
+# dev
+cmake --preset dev
+cmake --build --preset dev
+ctest --preset dev
+
+# debug-sanitizers 内存越界 & 未定义行为检查
+cmake --preset debug-sanitizers
+cmake --build --preset debug-sanitizers
+ctest --preset debug-sanitizers
+
+# release
+cmake --preset release
+cmake --build --preset release
+ctest --preset release
+```
+
+## 依赖管理
+- FieldLab 使用 vcpkg manifest 模式管理第三方依赖，依赖声明位于 `vcpkg.json`。
+- CMake 配置时，vcpkg 会读取项目根目录的 vcpkg.json 并自动安装缺失依赖。
+
+默认依赖包括：
+- Eigen
+- CLI11
+- nlohmann/json
+- GoogleTest
+- Google Benchmark
+
+PCL 和 nanoflann 不属于默认依赖。
+
+### 安装 vcpkg
+
+```bash
+# 官方安装教程
+https://learn.microsoft.com/zh-cn/vcpkg/get_started/get-started?pivots=shell-bash
+
+# 设置环境变量
+export VCPKG_ROOT="$HOME/tools/vcpkg"
+export PATH="$VCPKG_ROOT:$PATH"
+
+# 验证
+vcpkg version
+git -C "$VCPKG_ROOT" rev-parse HEAD
 ```
 
 ## 验收标准
